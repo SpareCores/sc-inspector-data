@@ -1,0 +1,4291 @@
+{
+  "schema_version": 1,
+  "fio_version": "fio-3.43",
+  "lsblk_version": "2.39.3",
+  "smartctl_version": "smartctl 7.4 2023-08-01 r5530 [aarch64-linux-6.18.64-flatcar] (local build)",
+  "nvme_cli_version": "nvme version 2.8 (git 2.8)",
+  "started_at": "2026-12-04T01:34:03+00:00",
+  "host": {
+    "kernel": "6.18.64-flatcar",
+    "arch": "aarch64",
+    "nproc": 16,
+    "mem_bytes": 132641783808
+  },
+  "config": {
+    "ioengine": "libaio",
+    "ramp_time_s": 2,
+    "runtime_s": 10,
+    "write_runtime_s": 30,
+    "fill_cap_s": 300,
+    "fill_budget_s": 300,
+    "ws_target_bytes": 0,
+    "rand_precondition_s": 120,
+    "purge": true,
+    "budget_s": 2400,
+    "log_avg_msec": 500,
+    "inflight_cap_bytes": 268435456,
+    "percentiles": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95,
+      99,
+      99.9,
+      99.99
+    ],
+    "estimated_s": 1180
+  },
+  "inventory": {
+    "nvme1n1": {
+      "path": "/dev/nvme1n1",
+      "model": "Amazon Elastic Block Store",
+      "vendor": null,
+      "serial": "vol0fa07bde892d766e5",
+      "rev": null,
+      "size": 137438953472,
+      "subsystems": "block:nvme:pci",
+      "tran": "nvme",
+      "rota": false,
+      "ro": false,
+      "log_sec": 512,
+      "phy_sec": 4096,
+      "min_io": 4096,
+      "opt_io": 4096,
+      "mq": 2,
+      "rq_size": 63,
+      "sched": "none",
+      "disc_max": 0,
+      "write_cache": "write through",
+      "max_sectors_kb": 256,
+      "mountpoints": [
+        "/",
+        "/boot"
+      ],
+      "swap": false,
+      "holders": [
+        "dm-0"
+      ],
+      "mode": "read_only",
+      "mode_reason": "has holders: dm-0",
+      "unmounted": [],
+      "group": "g1"
+    },
+    "nvme0n1": {
+      "path": "/dev/nvme0n1",
+      "model": "Amazon EC2 NVMe Instance Storage",
+      "vendor": null,
+      "serial": "AWS837A16D67F291F55C",
+      "rev": null,
+      "size": 950000000000,
+      "subsystems": "block:nvme:pci",
+      "tran": "nvme",
+      "rota": false,
+      "ro": false,
+      "log_sec": 512,
+      "phy_sec": 512,
+      "min_io": 512,
+      "opt_io": 0,
+      "mq": 16,
+      "rq_size": 127,
+      "sched": "none",
+      "disc_max": 2199023255040,
+      "write_cache": "write through",
+      "max_sectors_kb": 128,
+      "mountpoints": [],
+      "swap": false,
+      "holders": [],
+      "mode": "read_write",
+      "mode_reason": "not in use",
+      "unmounted": [],
+      "group": "g0"
+    }
+  },
+  "excluded": {
+    "loop0": {
+      "reason": "type=loop"
+    },
+    "loop1": {
+      "reason": "type=loop"
+    },
+    "loop2": {
+      "reason": "type=loop"
+    },
+    "loop3": {
+      "reason": "type=loop"
+    },
+    "loop4": {
+      "reason": "type=loop"
+    },
+    "loop5": {
+      "reason": "type=loop"
+    },
+    "loop6": {
+      "reason": "type=loop"
+    }
+  },
+  "groups": {
+    "g0": {
+      "key": {
+        "model": "Amazon EC2 NVMe Instance Storage",
+        "size": 950000000000,
+        "subsystems": "block:nvme:pci"
+      },
+      "members": [
+        "nvme0n1"
+      ],
+      "representative": "nvme0n1",
+      "mode": "read_write"
+    },
+    "g1": {
+      "key": {
+        "model": "Amazon Elastic Block Store",
+        "size": 137438953472,
+        "subsystems": "block:nvme:pci"
+      },
+      "members": [
+        "nvme1n1"
+      ],
+      "representative": "nvme1n1",
+      "mode": "read_only"
+    }
+  },
+  "benchmarks": [
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_4k_qd1",
+      "rw": "randread",
+      "bs": 4096,
+      "rwmixread": null,
+      "numjobs": 1,
+      "iodepth": 1,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 13626.637336,
+        "bw_bytes": 55814706,
+        "io_bytes": 558202880,
+        "total_ios": 136280,
+        "runtime_ms": 10001,
+        "iops_interval": {
+          "min": 13570.0,
+          "p5": 13584.0,
+          "p50": 13630.0,
+          "p95": 13670.0,
+          "max": 13691.0,
+          "mean": 13628.95,
+          "tail_mean": 13620.2,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 55582720.0,
+          "p5": 55640064.0,
+          "p50": 55828480.0,
+          "p95": 55992320.0,
+          "max": 56079360.0,
+          "mean": 55824230.4,
+          "tail_mean": 55788339.2,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 12498,
+          "max": 335577,
+          "mean": 73199.747028,
+          "stddev": 11069.539343,
+          "samples": 136280,
+          "percentiles": {
+            "1": 57088,
+            "5": 57088,
+            "10": 57600,
+            "25": 57600,
+            "50": 80384,
+            "75": 81408,
+            "90": 81408,
+            "95": 81408,
+            "99": 82432,
+            "99.9": 86528,
+            "99.99": 92672
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.34,
+        "sys": 1.4
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 96.822344,
+          "read_ios": 175741,
+          "write_ios": 0,
+          "in_queue": 12569
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_512_qd256",
+      "rw": "randread",
+      "bs": 512,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 349130.586941,
+        "bw_bytes": 178767759,
+        "io_bytes": 1787856384,
+        "total_ios": 3491655,
+        "runtime_ms": 10001,
+        "iops_interval": {
+          "min": 349164.0,
+          "p5": 349180.0,
+          "p50": 349200.0,
+          "p95": 349216.0,
+          "max": 349249.0,
+          "mean": 349199.45,
+          "tail_mean": 349198.2,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 178771968.0,
+          "p5": 178780160.0,
+          "p50": 178790400.0,
+          "p95": 178798592.0,
+          "max": 178814976.0,
+          "mean": 178790092.8,
+          "tail_mean": 178789478.4,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 63600,
+          "max": 2368270,
+          "mean": 732864.552193938,
+          "stddev": 285034.0572173903,
+          "samples": 3491896,
+          "percentiles": {
+            "1": 325632,
+            "5": 350208,
+            "10": 362496,
+            "25": 407552,
+            "50": 724992,
+            "75": 937984,
+            "90": 1122304,
+            "95": 1204224,
+            "99": 1400832,
+            "99.9": 1679360,
+            "99.99": 1908736
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 8.24,
+        "sys": 25.1
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.238286,
+          "read_ios": 4937551,
+          "write_ios": 0,
+          "in_queue": 3288821
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_4k_qd256",
+      "rw": "randread",
+      "bs": 4096,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 349129.087092,
+        "bw_bytes": 1430135948,
+        "io_bytes": 14302789632,
+        "total_ios": 3491640,
+        "runtime_ms": 10001,
+        "iops_interval": {
+          "min": 349186.0,
+          "p5": 349188.0,
+          "p50": 349204.0,
+          "p95": 349212.0,
+          "max": 349224.0,
+          "mean": 349200.9,
+          "tail_mean": 349199.0,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 1430265856.0,
+          "p5": 1430274048.0,
+          "p50": 1430339584.0,
+          "p95": 1430372352.0,
+          "max": 1430428672.0,
+          "mean": 1430327603.2,
+          "tail_mean": 1430319001.6,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 59762,
+          "max": 2205414,
+          "mean": 732903.6489010227,
+          "stddev": 264126.75421197625,
+          "samples": 3491892,
+          "percentiles": {
+            "1": 325632,
+            "5": 346112,
+            "10": 362496,
+            "25": 610304,
+            "50": 724992,
+            "75": 864256,
+            "90": 1105920,
+            "95": 1204224,
+            "99": 1368064,
+            "99.9": 1581056,
+            "99.99": 1810432
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 9.129999999999999,
+        "sys": 25.57
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.238227,
+          "read_ios": 4676787,
+          "write_ios": 0,
+          "in_queue": 3289779
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_16k_qd256",
+      "rw": "randread",
+      "bs": 16384,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 150211.457708,
+        "bw_bytes": 2461478952,
+        "io_bytes": 24619712512,
+        "total_ios": 1502415,
+        "runtime_ms": 10002,
+        "iops_interval": {
+          "min": 150240.0,
+          "p5": 150244.0,
+          "p50": 150256.0,
+          "p95": 150266.0,
+          "max": 150270.0,
+          "mean": 150254.45,
+          "tail_mean": 150255.4,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 2461532160.0,
+          "p5": 2461597696.0,
+          "p50": 2461800448.0,
+          "p95": 2461925376.0,
+          "max": 2462023680.0,
+          "mean": 2461774950.4,
+          "tail_mean": 2461784473.6,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 140548,
+          "max": 6646203,
+          "mean": 1703803.0470269236,
+          "stddev": 670676.7801541813,
+          "samples": 1502667,
+          "percentiles": {
+            "1": 757760,
+            "5": 782336,
+            "10": 806912,
+            "25": 1204224,
+            "50": 1679360,
+            "75": 2056192,
+            "90": 2670592,
+            "95": 2899968,
+            "99": 3260416,
+            "99.9": 3751936,
+            "99.99": 5013504
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 3.89961,
+        "sys": 16.508349
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.230592,
+          "read_ios": 2173696,
+          "write_ios": 0,
+          "in_queue": 3296003
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_64k_qd256",
+      "rw": "randread",
+      "bs": 65536,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 37537.136937999996,
+        "bw_bytes": 2461684280,
+        "io_bytes": 24632229888,
+        "total_ios": 375606,
+        "runtime_ms": 10007,
+        "iops_interval": {
+          "min": 37556.0,
+          "p5": 37556.0,
+          "p50": 37564.0,
+          "p95": 37572.0,
+          "max": 37577.0,
+          "mean": 37564.15,
+          "tail_mean": 37562.6,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 2461270016.0,
+          "p5": 2461270016.0,
+          "p50": 2461794304.0,
+          "p95": 2462318592.0,
+          "max": 2462785536.0,
+          "mean": 2461811097.6,
+          "tail_mean": 2461702553.6,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 735774,
+          "max": 19924688,
+          "mean": 6817755.847953255,
+          "stddev": 2278747.435698228,
+          "samples": 375858,
+          "percentiles": {
+            "1": 3129344,
+            "5": 3293184,
+            "10": 3489792,
+            "25": 6258688,
+            "50": 6782976,
+            "75": 7700480,
+            "90": 10027008,
+            "95": 10420224,
+            "99": 11599872,
+            "99.9": 13565952,
+            "99.99": 17956864
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 1.259334,
+        "sys": 6.006841
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.238286,
+          "read_ios": 503073,
+          "write_ios": 0,
+          "in_queue": 3299301
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_256k_qd256",
+      "rw": "randread",
+      "bs": 262144,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 9369.207145,
+        "bw_bytes": 2462776424,
+        "io_bytes": 24685576192,
+        "total_ios": 93912,
+        "runtime_ms": 10027,
+        "iops_interval": {
+          "min": 9380.0,
+          "p5": 9380.0,
+          "p50": 9392.0,
+          "p95": 9406.0,
+          "max": 9407.0,
+          "mean": 9391.65,
+          "tail_mean": 9391.0,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 2458910720.0,
+          "p5": 2458910720.0,
+          "p50": 2462056448.0,
+          "p95": 2465726464.0,
+          "max": 2466156544.0,
+          "mean": 2461973094.4,
+          "tail_mean": 2461794304.0,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 3789541,
+          "max": 62525255,
+          "mean": 27291194.394734118,
+          "stddev": 11825149.727138696,
+          "samples": 94152,
+          "percentiles": {
+            "1": 13041664,
+            "5": 13434880,
+            "10": 13697024,
+            "25": 14090240,
+            "50": 27131904,
+            "75": 39583744,
+            "90": 40108032,
+            "95": 40632320,
+            "99": 41156608,
+            "99.9": 49545216,
+            "99.99": 62128128
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.44897600000000004,
+        "sys": 1.776031
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.246038,
+          "read_ios": 251509,
+          "write_ios": 0,
+          "in_queue": 6361009
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_1m_qd256",
+      "rw": "randread",
+      "bs": 1048576,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 2339.6003920000003,
+        "bw_bytes": 2479952283,
+        "io_bytes": 24927797248,
+        "total_ios": 23517,
+        "runtime_ms": 10080,
+        "iops_interval": {
+          "min": 2294.0,
+          "p5": 2302.0,
+          "p50": 2328.0,
+          "p95": 2414.0,
+          "max": 2414.0,
+          "mean": 2351.75,
+          "tail_mean": 2346.9,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 2405433344.0,
+          "p5": 2414641152.0,
+          "p50": 2441084928.0,
+          "p95": 2531262464.0,
+          "max": 2531262464.0,
+          "mean": 2466088704.0,
+          "tail_mean": 2461001523.2,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 33258560,
+          "max": 279052742,
+          "mean": 108945272.77115244,
+          "stddev": 55916537.511929154,
+          "samples": 23579,
+          "percentiles": {
+            "1": 39583744,
+            "5": 40108032,
+            "10": 40108032,
+            "25": 79167488,
+            "50": 84410368,
+            "75": 139460608,
+            "90": 170917888,
+            "95": 248512512,
+            "99": 254803968,
+            "99.9": 261095424,
+            "99.99": 278921216
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.029801,
+        "sys": 1.333321
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.241205,
+          "read_ios": 251993,
+          "write_ios": 0,
+          "in_queue": 6434997
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_4m_qd64",
+      "rw": "randread",
+      "bs": 4194304,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 16,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 585.8537140000001,
+        "bw_bytes": 2483933364,
+        "io_bytes": 24985468928,
+        "total_ios": 5893,
+        "runtime_ms": 10072,
+        "iops_interval": {
+          "min": 568.0,
+          "p5": 570.0,
+          "p50": 590.0,
+          "p95": 624.0,
+          "max": 624.0,
+          "mean": 589.3,
+          "tail_mean": 585.6,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 2382364672.0,
+          "p5": 2390753280.0,
+          "p50": 2474639360.0,
+          "p95": 2617245696.0,
+          "max": 2618456064.0,
+          "mean": 2471824384.0,
+          "tail_mean": 2456305459.2,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 39322637,
+          "max": 259152587,
+          "mean": 109015962.34015904,
+          "stddev": 48863231.255273245,
+          "samples": 5909,
+          "percentiles": {
+            "1": 39583744,
+            "5": 40108032,
+            "10": 67633152,
+            "25": 80216064,
+            "50": 84410368,
+            "75": 158334976,
+            "90": 168820736,
+            "95": 179306496,
+            "99": 252706816,
+            "99.9": 258998272,
+            "99.99": 258998272
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.0,
+        "sys": 1.272622
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.24737,
+          "read_ios": 251566,
+          "write_ios": 0,
+          "in_queue": 6425141
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randread_16m_qd16",
+      "rw": "randread",
+      "bs": 16777216,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 4,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 146.564833,
+        "bw_bytes": 2485651318,
+        "io_bytes": 24981274624,
+        "total_ios": 1473,
+        "runtime_ms": 10087,
+        "iops_interval": {
+          "min": 144.0,
+          "p5": 144.0,
+          "p50": 148.0,
+          "p95": 150.0,
+          "max": 152.0,
+          "mean": 147.3,
+          "tail_mean": 147.0,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 2415919104.0,
+          "p5": 2415919104.0,
+          "p50": 2483027968.0,
+          "p95": 2519204864.0,
+          "max": 2550136832.0,
+          "mean": 2471515904.0,
+          "tail_mean": 2466593689.6,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 26520307,
+          "max": 271697017,
+          "mean": 108932219.85646585,
+          "stddev": 63295243.83524574,
+          "samples": 1477,
+          "percentiles": {
+            "1": 39059456,
+            "5": 39583744,
+            "10": 39583744,
+            "25": 77070336,
+            "50": 84410368,
+            "75": 129499136,
+            "90": 225443840,
+            "95": 252706816,
+            "99": 261095424,
+            "99.9": 270532608,
+            "99.99": 270532608
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.0,
+        "sys": 1.283716
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.241263,
+          "read_ios": 251538,
+          "write_ios": 0,
+          "in_queue": 6416841
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "seqread_1m_qd64",
+      "rw": "read",
+      "bs": 1048576,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 16,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 2341.71155,
+        "bw_bytes": 2462051427,
+        "io_bytes": 24684527616,
+        "total_ios": 23478,
+        "runtime_ms": 10026,
+        "iops_interval": {
+          "min": 2344.0,
+          "p5": 2344.0,
+          "p50": 2348.0,
+          "p95": 2352.0,
+          "max": 2352.0,
+          "mean": 2347.9,
+          "tail_mean": 2348.2,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 2457862144.0,
+          "p5": 2457862144.0,
+          "p50": 2462056448.0,
+          "p95": 2466250752.0,
+          "max": 2466250752.0,
+          "mean": 2462031360.0,
+          "tail_mean": 2462266163.2,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 4651376,
+          "max": 56871082,
+          "mean": 27300189.687399305,
+          "stddev": 10515370.681604452,
+          "samples": 23538,
+          "percentiles": {
+            "1": 12779520,
+            "5": 13172736,
+            "10": 13303808,
+            "25": 13434880,
+            "50": 26869760,
+            "75": 38010880,
+            "90": 42205184,
+            "95": 43253760,
+            "99": 45350912,
+            "99.9": 53215232,
+            "99.99": 55836672
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.169575,
+        "sys": 1.526185
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.238403,
+          "read_ios": 250641,
+          "write_ios": 0,
+          "in_queue": 6361502
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "seqwrite_1m_qd64",
+      "rw": "write",
+      "bs": 1048576,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 16,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": null,
+      "write": {
+        "iops": 1118.117625,
+        "bw_bytes": 1174664564,
+        "io_bytes": 35299262464,
+        "total_ios": 33600,
+        "runtime_ms": 30057,
+        "iops_interval": {
+          "min": 1116.0,
+          "p5": 1116.0,
+          "p50": 1120.0,
+          "p95": 1122.0,
+          "max": 1124.0,
+          "mean": 1120.0666666666666,
+          "tail_mean": 1120.0,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1170210816.0,
+          "p5": 1170210816.0,
+          "p50": 1174405120.0,
+          "p95": 1176900608.0,
+          "max": 1178599424.0,
+          "mean": 1174557132.8,
+          "tail_mean": 1174483353.6,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 4424189,
+          "max": 134469333,
+          "mean": 57179313.64503864,
+          "stddev": 21596080.097053055,
+          "samples": 33660,
+          "percentiles": {
+            "1": 23461888,
+            "5": 28442624,
+            "10": 28704768,
+            "25": 29229056,
+            "50": 56885248,
+            "75": 84410368,
+            "90": 84410368,
+            "95": 85458944,
+            "99": 88604672,
+            "99.9": 106430464,
+            "99.99": 129499136
+          }
+        }
+      },
+      "cpu": {
+        "usr": 0.808659,
+        "sys": 0.708845
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.703003,
+          "read_ios": 0,
+          "write_ios": 303710,
+          "in_queue": 16209404
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randrw70_4k_qd256",
+      "rw": "randrw",
+      "bs": 4096,
+      "rwmixread": 70,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": {
+        "iops": 351841.038632,
+        "bw_bytes": 1441164512,
+        "io_bytes": 43236376576,
+        "total_ios": 10555583,
+        "runtime_ms": 30001,
+        "iops_interval": {
+          "min": 294492.0,
+          "p5": 299842.0,
+          "p50": 349202.0,
+          "p95": 381270.0,
+          "max": 525576.0,
+          "mean": 351889.23333333334,
+          "tail_mean": 349199.6,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1206239232.0,
+          "p5": 1228152832.0,
+          "p50": 1430331392.0,
+          "p95": 1561681920.0,
+          "max": 2152759296.0,
+          "mean": 1441338299.7333333,
+          "tail_mean": 1430320844.8,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 58071,
+          "max": 3810381,
+          "mean": 540780.1891019356,
+          "stddev": 205749.3694799909,
+          "samples": 10555752,
+          "percentiles": {
+            "1": 162816,
+            "5": 222208,
+            "10": 272384,
+            "25": 337920,
+            "50": 552960,
+            "75": 692224,
+            "90": 815104,
+            "95": 872448,
+            "99": 970752,
+            "99.9": 1122304,
+            "99.99": 1892352
+          }
+        }
+      },
+      "write": {
+        "iops": 150608.713043,
+        "bw_bytes": 616904346,
+        "io_bytes": 18507747328,
+        "total_ios": 4518412,
+        "runtime_ms": 30001,
+        "iops_interval": {
+          "min": 125092.0,
+          "p5": 127954.0,
+          "p50": 149652.0,
+          "p95": 163030.0,
+          "max": 225340.0,
+          "mean": 150629.23333333334,
+          "tail_mean": 149437.63333333333,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 512376832.0,
+          "p5": 524099584.0,
+          "p50": 612974592.0,
+          "p95": 667770880.0,
+          "max": 922992640.0,
+          "mean": 616977698.1333333,
+          "tail_mean": 612096785.0666667,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 12889,
+          "max": 2432151,
+          "mean": 435141.9644457014,
+          "stddev": 203194.9602678747,
+          "samples": 4518485,
+          "percentiles": {
+            "1": 98816,
+            "5": 124416,
+            "10": 158720,
+            "25": 211968,
+            "50": 448512,
+            "75": 585728,
+            "90": 700416,
+            "95": 749568,
+            "99": 839680,
+            "99.9": 946176,
+            "99.99": 1515520
+          }
+        }
+      },
+      "cpu": {
+        "usr": 13.666666,
+        "sys": 36.573333
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.706007,
+          "read_ios": 11898522,
+          "write_ios": 5092528,
+          "in_queue": 8374735
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randrw70_64k_qd256",
+      "rw": "randrw",
+      "bs": 65536,
+      "rwmixread": 70,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": {
+        "iops": 37554.332315,
+        "bw_bytes": 2461588820,
+        "io_bytes": 73859268608,
+        "total_ios": 1126807,
+        "runtime_ms": 30006,
+        "iops_interval": {
+          "min": 37544.0,
+          "p5": 37552.0,
+          "p50": 37564.0,
+          "p95": 37580.0,
+          "max": 37586.0,
+          "mean": 37564.083333333336,
+          "tail_mean": 37563.9,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 2460483584.0,
+          "p5": 2461007872.0,
+          "p50": 2461794304.0,
+          "p95": 2462842880.0,
+          "max": 2463236096.0,
+          "mean": 2461806643.2,
+          "tail_mean": 2461792256.0,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 559114,
+          "max": 13841579,
+          "mean": 5199919.624360418,
+          "stddev": 1718080.1722309347,
+          "samples": 1127003,
+          "percentiles": {
+            "1": 2342912,
+            "5": 2637824,
+            "10": 2801664,
+            "25": 4292608,
+            "50": 5144576,
+            "75": 6258688,
+            "90": 7634944,
+            "95": 8093696,
+            "99": 8847360,
+            "99.9": 10158080,
+            "99.99": 12124160
+          }
+        }
+      },
+      "write": {
+        "iops": 16051.442867,
+        "bw_bytes": 1052069672,
+        "io_bytes": 31567052800,
+        "total_ios": 481619,
+        "runtime_ms": 30006,
+        "iops_interval": {
+          "min": 15658.0,
+          "p5": 15738.0,
+          "p50": 16054.0,
+          "p95": 16410.0,
+          "max": 16520.0,
+          "mean": 16055.183333333332,
+          "tail_mean": 16035.066666666668,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1026162688.0,
+          "p5": 1031405568.0,
+          "p50": 1052114944.0,
+          "p95": 1075445760.0,
+          "max": 1082654720.0,
+          "mean": 1052199509.3333334,
+          "tail_mean": 1050878464.0,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 27894,
+          "max": 12585676,
+          "mean": 3780677.5138818156,
+          "stddev": 1722013.8309048337,
+          "samples": 481675,
+          "percentiles": {
+            "1": 888832,
+            "5": 1171456,
+            "10": 1318912,
+            "25": 2932736,
+            "50": 3784704,
+            "75": 4882432,
+            "90": 6193152,
+            "95": 6586368,
+            "99": 7372800,
+            "99.9": 8585216,
+            "99.99": 10682368
+          }
+        }
+      },
+      "cpu": {
+        "usr": 2.713,
+        "sys": 8.528945
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.702985,
+          "read_ios": 1276432,
+          "write_ios": 546004,
+          "in_queue": 8414952
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randrw70_1m_qd256",
+      "rw": "randrw",
+      "bs": 1048576,
+      "rwmixread": 70,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": {
+        "iops": 2347.701145,
+        "bw_bytes": 2467399557,
+        "io_bytes": 74094477312,
+        "total_ios": 70500,
+        "runtime_ms": 30038,
+        "iops_interval": {
+          "min": 2260.0,
+          "p5": 2272.0,
+          "p50": 2348.0,
+          "p95": 2426.0,
+          "max": 2452.0,
+          "mean": 2350.35,
+          "tail_mean": 2347.5333333333333,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 2369781760.0,
+          "p5": 2382364672.0,
+          "p50": 2462056448.0,
+          "p95": 2543845376.0,
+          "max": 2571108352.0,
+          "mean": 2464569531.733333,
+          "tail_mean": 2461610598.4,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 15435088,
+          "max": 213141178,
+          "mean": 76916984.40958856,
+          "stddev": 43598286.494596355,
+          "samples": 70544,
+          "percentiles": {
+            "1": 22937600,
+            "5": 26083328,
+            "10": 28180480,
+            "25": 51118080,
+            "50": 61079552,
+            "75": 93847552,
+            "90": 156237824,
+            "95": 175112192,
+            "99": 185597952,
+            "99.9": 196083712,
+            "99.99": 212860928
+          }
+        }
+      },
+      "write": {
+        "iops": 1010.441855,
+        "bw_bytes": 1062807205,
+        "io_bytes": 31915507712,
+        "total_ios": 30343,
+        "runtime_ms": 30038,
+        "iops_interval": {
+          "min": 898.0,
+          "p5": 944.0,
+          "p50": 1016.0,
+          "p95": 1098.0,
+          "max": 1136.0,
+          "mean": 1012.7833333333333,
+          "tail_mean": 1005.4333333333333,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 941621248.0,
+          "p5": 989855744.0,
+          "p50": 1065353216.0,
+          "p95": 1151336448.0,
+          "max": 1191182336.0,
+          "mean": 1062025045.3333334,
+          "tail_mean": 1054324121.6,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 15434747,
+          "max": 213140962,
+          "mean": 74288903.34848332,
+          "stddev": 43571371.35616019,
+          "samples": 30363,
+          "percentiles": {
+            "1": 21889024,
+            "5": 24772608,
+            "10": 26607616,
+            "25": 40108032,
+            "50": 60030976,
+            "75": 91750400,
+            "90": 152043520,
+            "95": 173015040,
+            "99": 185597952,
+            "99.9": 193986560,
+            "99.99": 204472320
+          }
+        }
+      },
+      "cpu": {
+        "usr": 0.922449,
+        "sys": 2.03807
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.700336,
+          "read_ios": 627936,
+          "write_ios": 271320,
+          "in_queue": 16423232
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randrw70_4k_qd1",
+      "rw": "randrw",
+      "bs": 4096,
+      "rwmixread": 70,
+      "numjobs": 1,
+      "iodepth": 1,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": {
+        "iops": 12588.41372,
+        "bw_bytes": 51562142,
+        "io_bytes": 1546915840,
+        "total_ios": 377665,
+        "runtime_ms": 30001,
+        "iops_interval": {
+          "min": 12498.0,
+          "p5": 12524.0,
+          "p50": 12590.0,
+          "p95": 12644.0,
+          "max": 12650.0,
+          "mean": 12589.916666666666,
+          "tail_mean": 12592.233333333334,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 51191808.0,
+          "p5": 51298304.0,
+          "p50": 51568640.0,
+          "p95": 51789824.0,
+          "max": 51814400.0,
+          "mean": 51568315.733333334,
+          "tail_mean": 51577821.86666667,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 12461,
+          "max": 658127,
+          "mean": 73436.097436,
+          "stddev": 12258.567218999988,
+          "samples": 377665,
+          "percentiles": {
+            "1": 57088,
+            "5": 57600,
+            "10": 57600,
+            "25": 57600,
+            "50": 80384,
+            "75": 81408,
+            "90": 81408,
+            "95": 81408,
+            "99": 82432,
+            "99.9": 142336,
+            "99.99": 329728
+          }
+        }
+      },
+      "write": {
+        "iops": 5383.920536,
+        "bw_bytes": 22052538,
+        "io_bytes": 661598208,
+        "total_ios": 161523,
+        "runtime_ms": 30001,
+        "iops_interval": {
+          "min": 5144.0,
+          "p5": 5230.0,
+          "p50": 5384.0,
+          "p95": 5562.0,
+          "max": 5604.0,
+          "mean": 5384.6,
+          "tail_mean": 5364.0,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 21069824.0,
+          "p5": 21422080.0,
+          "p50": 22052864.0,
+          "p95": 22781952.0,
+          "max": 22953984.0,
+          "mean": 22055424.0,
+          "tail_mean": 21971012.266666666,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 12452,
+          "max": 51044,
+          "mean": 13397.570495000002,
+          "stddev": 473.10601299997745,
+          "samples": 161523,
+          "percentiles": {
+            "1": 12736,
+            "5": 12992,
+            "10": 12992,
+            "25": 13120,
+            "50": 13376,
+            "75": 13504,
+            "90": 13760,
+            "95": 13888,
+            "99": 14144,
+            "99.9": 19840,
+            "99.99": 24448
+          }
+        }
+      },
+      "cpu": {
+        "usr": 0.62,
+        "sys": 1.766667
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 96.441885,
+          "read_ios": 414171,
+          "write_ios": 177382,
+          "in_queue": 31773
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_4k_qd1",
+      "rw": "randwrite",
+      "bs": 4096,
+      "rwmixread": null,
+      "numjobs": 1,
+      "iodepth": 1,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": null,
+      "write": {
+        "iops": 75606.546448,
+        "bw_bytes": 309684414,
+        "io_bytes": 9290842112,
+        "total_ios": 2268272,
+        "runtime_ms": 30001,
+        "iops_interval": {
+          "min": 75056.0,
+          "p5": 75192.0,
+          "p50": 75642.0,
+          "p95": 76058.0,
+          "max": 76106.0,
+          "mean": 75615.0,
+          "tail_mean": 75771.0,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 307429376.0,
+          "p5": 307986432.0,
+          "p50": 309829632.0,
+          "p95": 311533568.0,
+          "max": 311730176.0,
+          "mean": 309718869.3333333,
+          "tail_mean": 310357845.3333333,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 12272,
+          "max": 240512,
+          "mean": 13045.561397,
+          "stddev": 418.0808519999853,
+          "samples": 2268272,
+          "percentiles": {
+            "1": 12608,
+            "5": 12736,
+            "10": 12736,
+            "25": 12864,
+            "50": 12992,
+            "75": 13120,
+            "90": 13376,
+            "95": 13376,
+            "99": 13760,
+            "99.9": 17536,
+            "99.99": 23424
+          }
+        }
+      },
+      "cpu": {
+        "usr": 2.443333,
+        "sys": 7.24
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 83.327777,
+          "read_ios": 0,
+          "write_ios": 2487148,
+          "in_queue": 28291
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_512_qd256",
+      "rw": "randwrite",
+      "bs": 512,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": null,
+      "write": {
+        "iops": 177864.975669,
+        "bw_bytes": 91071183,
+        "io_bytes": 2732317696,
+        "total_ios": 5336305,
+        "runtime_ms": 30002,
+        "iops_interval": {
+          "min": 174564.0,
+          "p5": 174576.0,
+          "p50": 174598.0,
+          "p95": 204634.0,
+          "max": 204830.0,
+          "mean": 177893.08333333334,
+          "tail_mean": 174596.5,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 89376768.0,
+          "p5": 89382912.0,
+          "p50": 89394176.0,
+          "p95": 104772608.0,
+          "max": 104872960.0,
+          "mean": 91081181.86666666,
+          "tail_mean": 89393390.93333334,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 96762,
+          "max": 4719328,
+          "mean": 1438906.0631811593,
+          "stddev": 589279.7986163936,
+          "samples": 5336557,
+          "percentiles": {
+            "1": 602112,
+            "5": 634880,
+            "10": 667648,
+            "25": 815104,
+            "50": 1433600,
+            "75": 1826816,
+            "90": 2277376,
+            "95": 2506752,
+            "99": 2834432,
+            "99.9": 3227648,
+            "99.99": 3620864
+          }
+        }
+      },
+      "cpu": {
+        "usr": 4.649845,
+        "sys": 13.18956
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 100.0,
+          "read_ios": 0,
+          "write_ios": 5929795,
+          "in_queue": 8406804
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_4k_qd256",
+      "rw": "randwrite",
+      "bs": 4096,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": null,
+      "write": {
+        "iops": 174570.561962,
+        "bw_bytes": 715075424,
+        "io_bytes": 21453692928,
+        "total_ios": 5237466,
+        "runtime_ms": 30002,
+        "iops_interval": {
+          "min": 174580.0,
+          "p5": 174582.0,
+          "p50": 174598.0,
+          "p95": 174616.0,
+          "max": 174654.0,
+          "mean": 174599.31666666668,
+          "tail_mean": 174599.2,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 715079680.0,
+          "p5": 715087872.0,
+          "p50": 715153408.0,
+          "p95": 715230208.0,
+          "max": 715377664.0,
+          "mean": 715158493.8666667,
+          "tail_mean": 715158459.7333333,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 89283,
+          "max": 5272261,
+          "mean": 1466050.1157786825,
+          "stddev": 640297.3822738758,
+          "samples": 5237709,
+          "percentiles": {
+            "1": 618496,
+            "5": 659456,
+            "10": 675840,
+            "25": 774144,
+            "50": 1449984,
+            "75": 1957888,
+            "90": 2375680,
+            "95": 2572288,
+            "99": 2899968,
+            "99.9": 3293184,
+            "99.99": 3850240
+          }
+        }
+      },
+      "cpu": {
+        "usr": 4.636512,
+        "sys": 12.362919999999999
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.706016,
+          "read_ios": 0,
+          "write_ios": 5830221,
+          "in_queue": 8405758
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_16k_qd256",
+      "rw": "randwrite",
+      "bs": 16384,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": null,
+      "write": {
+        "iops": 71667.218494,
+        "bw_bytes": 1174333317,
+        "io_bytes": 35233759232,
+        "total_ios": 2150246,
+        "runtime_ms": 30004,
+        "iops_interval": {
+          "min": 71670.0,
+          "p5": 71674.0,
+          "p50": 71682.0,
+          "p95": 71690.0,
+          "max": 71709.0,
+          "mean": 71681.51666666666,
+          "tail_mean": 71681.06666666667,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1174274048.0,
+          "p5": 1174306816.0,
+          "p50": 1174437888.0,
+          "p95": 1174568960.0,
+          "max": 1174918144.0,
+          "mean": 1174431812.2666667,
+          "tail_mean": 1174423244.8,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 317996,
+          "max": 11521818,
+          "mean": 3571645.703511539,
+          "stddev": 1540163.9130450038,
+          "samples": 2150497,
+          "percentiles": {
+            "1": 1581056,
+            "5": 1662976,
+            "10": 1679360,
+            "25": 1810432,
+            "50": 3555328,
+            "75": 5013504,
+            "90": 5734400,
+            "95": 6062080,
+            "99": 6520832,
+            "99.9": 7897088,
+            "99.99": 9895936
+          }
+        }
+      },
+      "cpu": {
+        "usr": 2.656473,
+        "sys": 8.072745
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.702985,
+          "read_ios": 0,
+          "write_ios": 2468871,
+          "in_queue": 8414813
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_64k_qd256",
+      "rw": "randwrite",
+      "bs": 65536,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": null,
+      "write": {
+        "iops": 17911.261348,
+        "bw_bytes": 1174382695,
+        "io_bytes": 35245981696,
+        "total_ios": 537559,
+        "runtime_ms": 30015,
+        "iops_interval": {
+          "min": 17914.0,
+          "p5": 17916.0,
+          "p50": 17920.0,
+          "p95": 17926.0,
+          "max": 17930.0,
+          "mean": 17920.3,
+          "tail_mean": 17920.3,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1174011904.0,
+          "p5": 1174142976.0,
+          "p50": 1174405120.0,
+          "p95": 1174798336.0,
+          "max": 1175060480.0,
+          "mean": 1174430498.1333334,
+          "tail_mean": 1174434884.2666667,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 1605801,
+          "max": 39869934,
+          "mean": 14288885.275187965,
+          "stddev": 5529374.673487232,
+          "samples": 537811,
+          "percentiles": {
+            "1": 4554752,
+            "5": 6914048,
+            "10": 6979584,
+            "25": 7503872,
+            "50": 14221312,
+            "75": 20578304,
+            "90": 21889024,
+            "95": 22675456,
+            "99": 24510464,
+            "99.9": 29753344,
+            "99.99": 36962304
+          }
+        }
+      },
+      "cpu": {
+        "usr": 1.176222,
+        "sys": 3.015529
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.706007,
+          "read_ios": 0,
+          "write_ios": 598321,
+          "in_queue": 8417022
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_256k_qd256",
+      "rw": "randwrite",
+      "bs": 262144,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.4,
+      "read": null,
+      "write": {
+        "iops": 4472.645361,
+        "bw_bytes": 1174710458,
+        "io_bytes": 35299262464,
+        "total_ios": 134400,
+        "runtime_ms": 30057,
+        "iops_interval": {
+          "min": 4446.0,
+          "p5": 4468.0,
+          "p50": 4480.0,
+          "p95": 4492.0,
+          "max": 4514.0,
+          "mean": 4480.35,
+          "tail_mean": 4479.866666666667,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1165492224.0,
+          "p5": 1171259392.0,
+          "p50": 1174405120.0,
+          "p95": 1177550848.0,
+          "max": 1183318016.0,
+          "mean": 1174536430.9333334,
+          "tail_mean": 1174404130.1333334,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 3806980,
+          "max": 190729464,
+          "mean": 57175624.1080288,
+          "stddev": 21920451.73180438,
+          "samples": 134640,
+          "percentiles": {
+            "1": 20840448,
+            "5": 28704768,
+            "10": 28966912,
+            "25": 29491200,
+            "50": 56885248,
+            "75": 84410368,
+            "90": 84410368,
+            "95": 84410368,
+            "99": 103284736,
+            "99.9": 147849216,
+            "99.99": 189792256
+          }
+        }
+      },
+      "cpu": {
+        "usr": 0.868603,
+        "sys": 0.971773
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.703003,
+          "read_ios": 0,
+          "write_ios": 299106,
+          "in_queue": 16158420
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_1m_qd256",
+      "rw": "randwrite",
+      "bs": 1048576,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.5,
+      "read": null,
+      "write": {
+        "iops": 1118.3822380000001,
+        "bw_bytes": 1181620240,
+        "io_bytes": 35590766592,
+        "total_ios": 33686,
+        "runtime_ms": 30151,
+        "iops_interval": {
+          "min": 962.0,
+          "p5": 1034.0,
+          "p50": 1152.0,
+          "p95": 1212.0,
+          "max": 1246.0,
+          "mean": 1122.8833333333334,
+          "tail_mean": 1119.1,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1008730112.0,
+          "p5": 1084635136.0,
+          "p50": 1207959552.0,
+          "p95": 1270874112.0,
+          "max": 1306525696.0,
+          "mean": 1177516356.2666667,
+          "tail_mean": 1173534310.4,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 60420304,
+          "max": 541564690,
+          "mean": 228318084.83812857,
+          "stddev": 126428279.67771707,
+          "samples": 33749,
+          "percentiles": {
+            "1": 83361792,
+            "5": 86507520,
+            "10": 87556096,
+            "25": 168820736,
+            "50": 175112192,
+            "75": 258998272,
+            "90": 497025024,
+            "95": 505413632,
+            "99": 530579456,
+            "99.9": 541065216,
+            "99.99": 541065216
+          }
+        }
+      },
+      "cpu": {
+        "usr": 1.185375,
+        "sys": 0.67719
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.697785,
+          "read_ios": 0,
+          "write_ios": 299577,
+          "in_queue": 16381351
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_4m_qd64",
+      "rw": "randwrite",
+      "bs": 4194304,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 16,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.5,
+      "read": null,
+      "write": {
+        "iops": 279.519273,
+        "bw_bytes": 1181305158,
+        "io_bytes": 35567697920,
+        "total_ios": 8416,
+        "runtime_ms": 30144,
+        "iops_interval": {
+          "min": 232.0,
+          "p5": 260.0,
+          "p50": 288.0,
+          "p95": 288.0,
+          "max": 310.0,
+          "mean": 280.53333333333336,
+          "tail_mean": 279.73333333333335,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 973078528.0,
+          "p5": 1090519040.0,
+          "p50": 1207959552.0,
+          "p95": 1208564736.0,
+          "max": 1300234240.0,
+          "mean": 1176718557.8666666,
+          "tail_mean": 1173365623.4666667,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 56248495,
+          "max": 573017537,
+          "mean": 228324587.88519922,
+          "stddev": 137791956.9456534,
+          "samples": 8432,
+          "percentiles": {
+            "1": 78118912,
+            "5": 84410368,
+            "10": 84410368,
+            "25": 85458944,
+            "50": 175112192,
+            "75": 263192576,
+            "90": 517996544,
+            "95": 522190848,
+            "99": 530579456,
+            "99.9": 549453824,
+            "99.99": 574619648
+          }
+        }
+      },
+      "cpu": {
+        "usr": 0.890154,
+        "sys": 0.750646
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.691479,
+          "read_ios": 0,
+          "write_ios": 299572,
+          "in_queue": 16396192
+        }
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "randwrite_16m_qd16",
+      "rw": "randwrite",
+      "bs": 16777216,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 4,
+      "runtime_s": 30,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 33.5,
+      "read": null,
+      "write": {
+        "iops": 69.867818,
+        "bw_bytes": 1181096717,
+        "io_bytes": 35584475136,
+        "total_ios": 2105,
+        "runtime_ms": 30185,
+        "iops_interval": {
+          "min": 62.0,
+          "p5": 64.0,
+          "p50": 72.0,
+          "p95": 76.0,
+          "max": 78.0,
+          "mean": 70.16666666666667,
+          "tail_mean": 69.93333333333334,
+          "samples": 60
+        },
+        "bw_bytes_interval": {
+          "min": 1040187392.0,
+          "p5": 1073741824.0,
+          "p50": 1207959552.0,
+          "p95": 1275068416.0,
+          "max": 1310034944.0,
+          "mean": 1177275289.6,
+          "tail_mean": 1173374054.4,
+          "samples": 60
+        },
+        "lat_ns": {
+          "min": 47393109,
+          "max": 551556640,
+          "mean": 228385276.8852538,
+          "stddev": 110689772.93672666,
+          "samples": 2109,
+          "percentiles": {
+            "1": 82313216,
+            "5": 84410368,
+            "10": 84410368,
+            "25": 168820736,
+            "50": 173015040,
+            "75": 333447168,
+            "90": 350224384,
+            "95": 476053504,
+            "99": 530579456,
+            "99.9": 549453824,
+            "99.99": 549453824
+          }
+        }
+      },
+      "cpu": {
+        "usr": 0.939299,
+        "sys": 0.7169829999999999
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.691899,
+          "read_ios": 0,
+          "write_ios": 299454,
+          "in_queue": 16392106
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_4k_qd1",
+      "rw": "randread",
+      "bs": 4096,
+      "rwmixread": null,
+      "numjobs": 1,
+      "iodepth": 1,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 1786.821318,
+        "bw_bytes": 7318820,
+        "io_bytes": 73195520,
+        "total_ios": 17870,
+        "runtime_ms": 10001,
+        "iops_interval": {
+          "min": 1784.0,
+          "p5": 1784.0,
+          "p50": 1788.0,
+          "p95": 1790.0,
+          "max": 1792.0,
+          "mean": 1786.95,
+          "tail_mean": 1787.2,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 7307264.0,
+          "p5": 7307264.0,
+          "p50": 7323648.0,
+          "p95": 7331840.0,
+          "max": 7340032.0,
+          "mean": 7319449.6,
+          "tail_mean": 7320371.2,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 425205,
+          "max": 836121,
+          "mean": 559381.151931,
+          "stddev": 32318.407792000242,
+          "samples": 17870,
+          "percentiles": {
+            "1": 481280,
+            "5": 505856,
+            "10": 518144,
+            "25": 544768,
+            "50": 561152,
+            "75": 577536,
+            "90": 585728,
+            "95": 618496,
+            "99": 643072,
+            "99.9": 757760,
+            "99.99": 831488
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.1,
+        "sys": 0.23
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 98.760776,
+          "read_ios": 24775,
+          "write_ios": 5,
+          "in_queue": 12828
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_512_qd256",
+      "rw": "randread",
+      "bs": 512,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 13.4,
+      "read": {
+        "iops": 2989.053341,
+        "bw_bytes": 1543441,
+        "io_bytes": 15505920,
+        "total_ios": 30029,
+        "runtime_ms": 10064,
+        "iops_interval": {
+          "min": 2732.0,
+          "p5": 2796.0,
+          "p50": 3002.0,
+          "p95": 3114.0,
+          "max": 3187.0,
+          "mean": 3003.05,
+          "tail_mean": 3004.5,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 1398784.0,
+          "p5": 1431552.0,
+          "p50": 1537024.0,
+          "p95": 1594368.0,
+          "max": 1631232.0,
+          "mean": 1537484.8,
+          "tail_mean": 1538252.8,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 25654163,
+          "max": 212337618,
+          "mean": 85336638.10435349,
+          "stddev": 37574798.556879915,
+          "samples": 30090,
+          "percentiles": {
+            "1": 30277632,
+            "5": 32636928,
+            "10": 46923776,
+            "25": 63176704,
+            "50": 77070336,
+            "75": 93847552,
+            "90": 154140672,
+            "95": 170917888,
+            "99": 183500800,
+            "99.9": 204472320,
+            "99.99": 212860928
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.049823,
+        "sys": 0.726629
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.247138,
+          "read_ios": 41735,
+          "write_ios": 23,
+          "in_queue": 777223
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_4k_qd256",
+      "rw": "randread",
+      "bs": 4096,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 13.5,
+      "read": {
+        "iops": 2993.519018,
+        "bw_bytes": 12365834,
+        "io_bytes": 124227584,
+        "total_ios": 30073,
+        "runtime_ms": 10058,
+        "iops_interval": {
+          "min": 2908.0,
+          "p5": 2910.0,
+          "p50": 3000.0,
+          "p95": 3144.0,
+          "max": 3148.0,
+          "mean": 3007.35,
+          "tail_mean": 3014.3,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 11911168.0,
+          "p5": 11919360.0,
+          "p50": 12288000.0,
+          "p95": 12880896.0,
+          "max": 12894208.0,
+          "mean": 12318361.6,
+          "tail_mean": 12346777.6,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 20872757,
+          "max": 284660922,
+          "mean": 85199765.91656443,
+          "stddev": 49281094.907566905,
+          "samples": 30191,
+          "percentiles": {
+            "1": 32636928,
+            "5": 42205184,
+            "10": 42205184,
+            "25": 42205184,
+            "50": 74973184,
+            "75": 99090432,
+            "90": 164626432,
+            "95": 177209344,
+            "99": 252706816,
+            "99.9": 270532608,
+            "99.99": 283115520
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.05969,
+        "sys": 0.487856
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.249157,
+          "read_ios": 40227,
+          "write_ios": 7,
+          "in_queue": 1269278
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_16k_qd256",
+      "rw": "randread",
+      "bs": 16384,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 13.5,
+      "read": {
+        "iops": 2992.24919,
+        "bw_bytes": 49442198,
+        "io_bytes": 497238016,
+        "total_ios": 30093,
+        "runtime_ms": 10075,
+        "iops_interval": {
+          "min": 2890.0,
+          "p5": 2908.0,
+          "p50": 3000.0,
+          "p95": 3146.0,
+          "max": 3191.0,
+          "mean": 3010.15,
+          "tail_mean": 3003.6,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 47349760.0,
+          "p5": 47644672.0,
+          "p50": 49152000.0,
+          "p95": 51544064.0,
+          "max": 52283392.0,
+          "mean": 49318707.2,
+          "tail_mean": 49211596.8,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 30644825,
+          "max": 265369900,
+          "mean": 85290392.53954081,
+          "stddev": 35045653.27360232,
+          "samples": 30222,
+          "percentiles": {
+            "1": 42205184,
+            "5": 45350912,
+            "10": 47972352,
+            "25": 60555264,
+            "50": 77070336,
+            "75": 96993280,
+            "90": 141557760,
+            "95": 147849216,
+            "99": 177209344,
+            "99.9": 263192576,
+            "99.99": 265289728
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.029819,
+        "sys": 0.41783400000000004
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.265325,
+          "read_ios": 40317,
+          "write_ios": 19,
+          "in_queue": 1554447
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_64k_qd256",
+      "rw": "randread",
+      "bs": 65536,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 13.5,
+      "read": {
+        "iops": 1991.251337,
+        "bw_bytes": 132164309,
+        "io_bytes": 1332477952,
+        "total_ios": 20076,
+        "runtime_ms": 10123,
+        "iops_interval": {
+          "min": 1922.0,
+          "p5": 1928.0,
+          "p50": 1992.0,
+          "p95": 2118.0,
+          "max": 2120.0,
+          "mean": 2007.6,
+          "tail_mean": 2001.6,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 125960192.0,
+          "p5": 126353408.0,
+          "p50": 130547712.0,
+          "p95": 138848256.0,
+          "max": 138936320.0,
+          "mean": 131575449.6,
+          "tail_mean": 131183308.8,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 61497109,
+          "max": 361931160,
+          "mean": 127880597.03082165,
+          "stddev": 77623174.11480695,
+          "samples": 20213,
+          "percentiles": {
+            "1": 63176704,
+            "5": 63176704,
+            "10": 63700992,
+            "25": 63700992,
+            "50": 93847552,
+            "75": 158334976,
+            "90": 283115520,
+            "95": 312475648,
+            "99": 337641472,
+            "99.9": 358612992,
+            "99.99": 362807296
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.059406,
+        "sys": 0.317801
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.242714,
+          "read_ios": 27960,
+          "write_ios": 7,
+          "in_queue": 1516511
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_256k_qd256",
+      "rw": "randread",
+      "bs": 262144,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 13.9,
+      "read": {
+        "iops": 494.007716,
+        "bw_bytes": 135990342,
+        "io_bytes": 1399848960,
+        "total_ios": 5084,
+        "runtime_ms": 10513,
+        "iops_interval": {
+          "min": 486.0,
+          "p5": 490.0,
+          "p50": 510.0,
+          "p95": 594.0,
+          "max": 657.0,
+          "mean": 534.3571428571429,
+          "tail_mean": 521.7142857142857,
+          "samples": 14
+        },
+        "bw_bytes_interval": {
+          "min": 127401984.0,
+          "p5": 128450560.0,
+          "p50": 133693440.0,
+          "p95": 155713536.0,
+          "max": 172534784.0,
+          "mean": 140112457.14285713,
+          "tail_mean": 136788406.85714287,
+          "samples": 14
+        },
+        "lat_ns": {
+          "min": 251606647,
+          "max": 1359192606,
+          "mean": 511589452.53370434,
+          "stddev": 299969389.9835308,
+          "samples": 5207,
+          "percentiles": {
+            "1": 252706816,
+            "5": 252706816,
+            "10": 254803968,
+            "25": 254803968,
+            "50": 375390208,
+            "75": 666894336,
+            "90": 1098907648,
+            "95": 1166016512,
+            "99": 1300234240,
+            "99.9": 1367343104,
+            "99.99": 1367343104
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.009825,
+        "sys": 0.126017
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.273051,
+          "read_ios": 6923,
+          "write_ios": 6,
+          "in_queue": 1591662
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_1m_qd256",
+      "rw": "randread",
+      "bs": 1048576,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 14.7,
+      "read": {
+        "iops": 125.783903,
+        "bw_bytes": 157113721,
+        "io_bytes": 1682964480,
+        "total_ios": 1349,
+        "runtime_ms": 11133,
+        "iops_interval": {
+          "min": 420.0,
+          "p5": 420.0,
+          "p50": 420.0,
+          "p95": 420.0,
+          "max": 420.0,
+          "mean": 420.0,
+          "tail_mean": 420.0,
+          "samples": 1
+        },
+        "bw_bytes_interval": {
+          "min": 441957376.0,
+          "p5": 441957376.0,
+          "p50": 441957376.0,
+          "p95": 441957376.0,
+          "max": 441957376.0,
+          "mean": 441957376.0,
+          "tail_mean": 441957376.0,
+          "samples": 1
+        },
+        "lat_ns": {
+          "min": 771974110,
+          "max": 6783186277,
+          "mean": 1987418563.2071474,
+          "stddev": 1164188949.9262667,
+          "samples": 1371,
+          "percentiles": {
+            "1": 775946240,
+            "5": 775946240,
+            "10": 775946240,
+            "25": 843055104,
+            "50": 1736441856,
+            "75": 3103784960,
+            "90": 3204448256,
+            "95": 3607101440,
+            "99": 6274678784,
+            "99.9": 6811549696,
+            "99.99": 6811549696
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.0,
+        "sys": 0.08435000000000001
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.323712,
+          "read_ios": 7333,
+          "write_ios": 25,
+          "in_queue": 1497664
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_4m_qd64",
+      "rw": "randread",
+      "bs": 4194304,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 16,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 16.5,
+      "read": {
+        "iops": 33.725921,
+        "bw_bytes": 165918521,
+        "io_bytes": 1828716544,
+        "total_ios": 372,
+        "runtime_ms": 11514,
+        "iops_interval": {
+          "min": 103.0,
+          "p5": 103.0,
+          "p50": 103.0,
+          "p95": 108.0,
+          "max": 108.0,
+          "mean": 105.5,
+          "tail_mean": 103.0,
+          "samples": 2
+        },
+        "bw_bytes_interval": {
+          "min": 435651584.0,
+          "p5": 435651584.0,
+          "p50": 435651584.0,
+          "p95": 453655552.0,
+          "max": 453655552.0,
+          "mean": 444653568.0,
+          "tail_mean": 435651584.0,
+          "samples": 2
+        },
+        "lat_ns": {
+          "min": 655564663,
+          "max": 5428252770,
+          "mean": 1866367781.8115184,
+          "stddev": 834486842.124619,
+          "samples": 382,
+          "percentiles": {
+            "1": 658505728,
+            "5": 759169024,
+            "10": 826277888,
+            "25": 1451229184,
+            "50": 1736441856,
+            "75": 2055208960,
+            "90": 2969567232,
+            "95": 3808428032,
+            "99": 5335154688,
+            "99.9": 5402263552,
+            "99.99": 5402263552
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.0,
+        "sys": 0.081595
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 100.0,
+          "read_ios": 8201,
+          "write_ios": 9,
+          "in_queue": 1812891
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "randread_16m_qd16",
+      "rw": "randread",
+      "bs": 16777216,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 4,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 14.7,
+      "read": {
+        "iops": 7.763315,
+        "bw_bytes": 155129545,
+        "io_bytes": 1677721600,
+        "total_ios": 84,
+        "runtime_ms": 11230,
+        "iops_interval": {
+          "min": 21.0,
+          "p5": 21.0,
+          "p50": 21.0,
+          "p95": 21.0,
+          "max": 21.0,
+          "mean": 21.0,
+          "tail_mean": 21.0,
+          "samples": 1
+        },
+        "bw_bytes_interval": {
+          "min": 372812800.0,
+          "p5": 372812800.0,
+          "p50": 372812800.0,
+          "p95": 372812800.0,
+          "max": 372812800.0,
+          "mean": 372812800.0,
+          "tail_mean": 372812800.0,
+          "samples": 1
+        },
+        "lat_ns": {
+          "min": 733606371,
+          "max": 6331101262,
+          "mean": 2043329778.625,
+          "stddev": 1127184598.8569527,
+          "samples": 88,
+          "percentiles": {
+            "1": 734003200,
+            "5": 843055104,
+            "10": 1115684864,
+            "25": 1233125376,
+            "50": 1820327936,
+            "75": 2566914048,
+            "90": 3741319168,
+            "95": 4110417920,
+            "99": 6341787648,
+            "99.9": 6341787648,
+            "99.99": 6341787648
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.0,
+        "sys": 0.055386
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.316311,
+          "read_ios": 7290,
+          "write_ios": 29,
+          "in_queue": 1694647
+        }
+      }
+    },
+    {
+      "group": "g1",
+      "scope": "single",
+      "devices": [
+        "nvme1n1"
+      ],
+      "test": "seqread_1m_qd64",
+      "rw": "read",
+      "bs": 1048576,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 16,
+      "runtime_s": 10,
+      "ramp_time_s": 2,
+      "working_set_bytes": {
+        "nvme1n1": 137438953472
+      },
+      "error": null,
+      "elapsed_s": 13.8,
+      "read": {
+        "iops": 123.136923,
+        "bw_bytes": 135560366,
+        "io_bytes": 1412431872,
+        "total_ios": 1283,
+        "runtime_ms": 10434,
+        "iops_interval": {
+          "min": 96.0,
+          "p5": 116.0,
+          "p50": 124.0,
+          "p95": 150.0,
+          "max": 170.0,
+          "mean": 128.3,
+          "tail_mean": 129.6,
+          "samples": 20
+        },
+        "bw_bytes_interval": {
+          "min": 100663296.0,
+          "p5": 121634816.0,
+          "p50": 130023424.0,
+          "p95": 157286400.0,
+          "max": 178304000.0,
+          "mean": 134541875.2,
+          "tail_mean": 135909990.4,
+          "samples": 20
+        },
+        "lat_ns": {
+          "min": 153992849,
+          "max": 1113349542,
+          "mean": 510338312.86377436,
+          "stddev": 215031647.79413068,
+          "samples": 1314,
+          "percentiles": {
+            "1": 240123904,
+            "5": 254803968,
+            "10": 256901120,
+            "25": 362807296,
+            "50": 463470592,
+            "75": 666894336,
+            "90": 851443712,
+            "95": 952107008,
+            "99": 1044381696,
+            "99.9": 1115684864,
+            "99.99": 1115684864
+          }
+        }
+      },
+      "write": null,
+      "cpu": {
+        "usr": 0.0,
+        "sys": 0.124787
+      },
+      "disk_util": {
+        "nvme1n1": {
+          "util": 99.260918,
+          "read_ios": 6831,
+          "write_ios": 5,
+          "in_queue": 1309382
+        }
+      }
+    }
+  ],
+  "preconditioning": [
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "fill_1m_qd64",
+      "rw": "write",
+      "bs": 1048576,
+      "rwmixread": null,
+      "numjobs": 1,
+      "iodepth": 64,
+      "runtime_s": 300,
+      "ramp_time_s": 0,
+      "working_set_bytes": {
+        "nvme0n1": 949999370240
+      },
+      "error": null,
+      "elapsed_s": 300.4,
+      "read": null,
+      "write": {
+        "iops": 1126.733571,
+        "bw_bytes": 1181465780,
+        "io_bytes": 354476359680,
+        "total_ios": 338055,
+        "runtime_ms": 300031,
+        "iops_interval": {
+          "min": 1032.0,
+          "p5": 1056.0,
+          "p50": 1152.0,
+          "p95": 1158.0,
+          "max": 5190.0,
+          "mean": 1126.7266666666667,
+          "tail_mean": 1119.8533333333332,
+          "samples": 600
+        },
+        "bw_bytes_interval": {
+          "min": 1082130432.0,
+          "p5": 1107296256.0,
+          "p50": 1207959552.0,
+          "p95": 1214251008.0,
+          "max": 5442109440.0,
+          "mean": 1181470318.9333334,
+          "tail_mean": 1174262118.4,
+          "samples": 600
+        },
+        "lat_ns": {
+          "min": 6644984,
+          "max": 86622946,
+          "mean": 56639259.734257,
+          "stddev": 20440378.851120997,
+          "samples": 338055,
+          "percentiles": {
+            "1": 35389440,
+            "5": 42205184,
+            "10": 42205184,
+            "25": 42729472,
+            "50": 43253760,
+            "75": 85458944,
+            "90": 86507520,
+            "95": 86507520,
+            "99": 86507520,
+            "99.9": 86507520,
+            "99.99": 86507520
+          }
+        },
+        "series_step_ms": 5000,
+        "iops_series": [
+          1529.2,
+          1111.0,
+          1124.0,
+          1120.2,
+          1122.0,
+          1116.2,
+          1123.2,
+          1120.0,
+          1115.8,
+          1125.0,
+          1116.4,
+          1123.8,
+          1114.2,
+          1121.6,
+          1120.2,
+          1117.0,
+          1123.6,
+          1124.2,
+          1115.0,
+          1123.2,
+          1115.0,
+          1124.8,
+          1121.8,
+          1117.0,
+          1116.2,
+          1126.2,
+          1113.2,
+          1124.0,
+          1121.0,
+          1123.0,
+          1115.8,
+          1122.2,
+          1114.0,
+          1124.6,
+          1120.4,
+          1122.6,
+          1120.8,
+          1115.6,
+          1124.2,
+          1114.8,
+          1121.0,
+          1122.0,
+          1123.4,
+          1116.4,
+          1119.0,
+          1121.4,
+          1116.4,
+          1126.2,
+          1114.8,
+          1123.6,
+          1116.4,
+          1121.2,
+          1119.8,
+          1115.8,
+          1120.6,
+          1123.8,
+          1120.4,
+          1123.6,
+          1113.0,
+          1121.8
+        ],
+        "bw_bytes_series": [
+          1603482419.2,
+          1164967936.0,
+          1178633011.2,
+          1174614835.2,
+          1176535040.0,
+          1170420531.2,
+          1177792921.6,
+          1174405120.0,
+          1170033459.2,
+          1179648000.0,
+          1170663014.4,
+          1178389708.8,
+          1168356147.2,
+          1176082841.6,
+          1174648422.4,
+          1171259392.0,
+          1178207641.6,
+          1178809139.2,
+          1169174835.2,
+          1177760563.2,
+          1169162240.0,
+          1179471462.4,
+          1176292556.8,
+          1171292569.6,
+          1170420531.2,
+          1180939468.8,
+          1167274803.2,
+          1178612428.8,
+          1175453696.0,
+          1177550848.0,
+          1170014515.2,
+          1176711987.2,
+          1168146432.0,
+          1179228569.6,
+          1174856908.8,
+          1177131417.6,
+          1175277158.4,
+          1169791385.6,
+          1178841907.2,
+          1168952524.8,
+          1175466291.2,
+          1176502272.0,
+          1177982873.6,
+          1170630246.4,
+          1173379174.4,
+          1175873126.4,
+          1170642841.6,
+          1180906291.2,
+          1168965120.0,
+          1178179993.6,
+          1170630246.4,
+          1175696588.8,
+          1174195404.8,
+          1170013286.4,
+          1175034265.6,
+          1178419507.2,
+          1174824550.4,
+          1178179993.6,
+          1167096115.2,
+          1176292556.8
+        ]
+      },
+      "written_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "cpu": {
+        "usr": 0.748259,
+        "sys": 0.624271
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.974664,
+          "read_ios": 0,
+          "write_ios": 2703234,
+          "in_queue": 37289394
+        }
+      },
+      "purge": {
+        "nvme0n1": {
+          "done": true,
+          "elapsed_s": 0.3
+        }
+      },
+      "filled_fraction": {
+        "nvme0n1": 0.3731
+      }
+    },
+    {
+      "group": "g0",
+      "scope": "single",
+      "devices": [
+        "nvme0n1"
+      ],
+      "test": "precondition_randwrite_4k_qd256",
+      "rw": "randwrite",
+      "bs": 4096,
+      "rwmixread": null,
+      "numjobs": 4,
+      "iodepth": 64,
+      "runtime_s": 120,
+      "ramp_time_s": 0,
+      "working_set_bytes": {
+        "nvme0n1": 354476359680
+      },
+      "error": null,
+      "elapsed_s": 120.4,
+      "read": null,
+      "write": {
+        "iops": 176965.607012,
+        "bw_bytes": 724851124,
+        "io_bytes": 86983409664,
+        "total_ios": 21236184,
+        "runtime_ms": 120002,
+        "iops_interval": {
+          "min": 174576.0,
+          "p5": 174584.0,
+          "p50": 174600.0,
+          "p95": 174617.0,
+          "max": 541484.0,
+          "mean": 176984.86666666667,
+          "tail_mean": 174599.95833333334,
+          "samples": 240
+        },
+        "bw_bytes_interval": {
+          "min": 715063296.0,
+          "p5": 715096064.0,
+          "p50": 715161600.0,
+          "p95": 715235328.0,
+          "max": 2217877504.0,
+          "mean": 724930201.6,
+          "tail_mean": 715161958.4,
+          "samples": 240
+        },
+        "lat_ns": {
+          "min": 75245,
+          "max": 5174654,
+          "mean": 1446247.8059065545,
+          "stddev": 621440.8907537389,
+          "samples": 21236184,
+          "percentiles": {
+            "1": 415744,
+            "5": 651264,
+            "10": 675840,
+            "25": 790528,
+            "50": 1433600,
+            "75": 1859584,
+            "90": 2342912,
+            "95": 2539520,
+            "99": 2867200,
+            "99.9": 3260416,
+            "99.99": 3784704
+          }
+        },
+        "series_step_ms": 5000,
+        "iops_series": [
+          231840.3,
+          174601.4,
+          174598.2,
+          174600.0,
+          174599.5,
+          174599.6,
+          174598.7,
+          174600.2,
+          174599.3,
+          174597.8,
+          174598.3,
+          174604.0,
+          174597.5,
+          174602.0,
+          174598.9,
+          174600.6,
+          174598.7,
+          174602.6,
+          174601.7,
+          174597.8,
+          174600.3,
+          174600.7,
+          174599.6,
+          174599.1
+        ],
+        "bw_bytes_series": [
+          949616128.0,
+          715167334.4,
+          715154534.4,
+          715161600.0,
+          715160268.8,
+          715159142.4,
+          715156992.0,
+          715160780.8,
+          715159449.6,
+          715152588.8,
+          715155353.6,
+          715177164.8,
+          715151974.4,
+          715169792.0,
+          715157708.8,
+          715164057.6,
+          715156889.6,
+          715172249.6,
+          715169280.0,
+          715152588.8,
+          715163545.6,
+          715166822.4,
+          715159961.6,
+          715158630.4
+        ]
+      },
+      "cpu": {
+        "usr": 4.699971,
+        "sys": 12.284088
+      },
+      "disk_util": {
+        "nvme0n1": {
+          "util": 99.926658,
+          "read_ios": 0,
+          "write_ios": 21218126,
+          "in_queue": 30635978
+        }
+      }
+    }
+  ],
+  "health": {
+    "nvme1n1": {
+      "nvme_id_ctrl": {
+        "vid": 7439,
+        "ssvid": 7439,
+        "sn": "vol0fa07bde892d766e5",
+        "mn": "Amazon Elastic Block Store              ",
+        "fr": "2.0     ",
+        "rab": 32,
+        "ieee": 10486492,
+        "cmic": 0,
+        "mdts": 6,
+        "cntlid": 0,
+        "ver": 66560,
+        "rtd3r": 0,
+        "rtd3e": 0,
+        "oaes": 256,
+        "ctratt": 0,
+        "rrls": 0,
+        "cntrltype": 1,
+        "fguid": "00000000-0000-0000-0000-000000000000",
+        "crdt1": 0,
+        "crdt2": 0,
+        "crdt3": 0,
+        "nvmsr": 0,
+        "vwci": 0,
+        "mec": 0,
+        "oacs": 0,
+        "acl": 4,
+        "aerl": 0,
+        "frmw": 3,
+        "lpa": 0,
+        "elpe": 63,
+        "npss": 0,
+        "avscc": 1,
+        "apsta": 0,
+        "wctemp": 343,
+        "cctemp": 0,
+        "mtfa": 0,
+        "hmpre": 0,
+        "hmmin": 0,
+        "tnvmcap": 0,
+        "unvmcap": 0,
+        "rpmbs": 0,
+        "edstt": 0,
+        "dsto": 0,
+        "fwug": 0,
+        "kas": 0,
+        "hctma": 0,
+        "mntmt": 0,
+        "mxtmt": 0,
+        "sanicap": 0,
+        "hmminds": 0,
+        "hmmaxd": 0,
+        "nsetidmax": 0,
+        "endgidmax": 0,
+        "anatt": 0,
+        "anacap": 0,
+        "anagrpmax": 0,
+        "nanagrpid": 0,
+        "pels": 0,
+        "domainid": 0,
+        "megcap": 0,
+        "sqes": 102,
+        "cqes": 68,
+        "maxcmd": 0,
+        "nn": 1,
+        "oncs": 0,
+        "fuses": 0,
+        "fna": 0,
+        "vwc": 0,
+        "awun": 0,
+        "awupf": 0,
+        "icsvscc": 0,
+        "nwpc": 0,
+        "acwu": 0,
+        "ocfs": 0,
+        "sgls": 0,
+        "mnan": 0,
+        "maxdna": 0,
+        "maxcna": 0,
+        "oaqd": 0,
+        "subnqn": "nqn:2008-08.com.amazon.aws:ebs:vol0fa07bde892d766e5",
+        "ioccsz": 0,
+        "iorcsz": 0,
+        "icdoff": 0,
+        "fcatt": 0,
+        "msdbd": 0,
+        "ofcs": 0,
+        "psds": [
+          {
+            "max_power": 1,
+            "max_power_scale": 0,
+            "non-operational_state": 0,
+            "entry_lat": 1000000,
+            "exit_lat": 1000000,
+            "read_tput": 0,
+            "read_lat": 0,
+            "write_tput": 0,
+            "write_lat": 0,
+            "idle_power": 0,
+            "idle_scale": 0,
+            "active_power": 0,
+            "active_power_work": 0,
+            "active_scale": 0
+          }
+        ]
+      },
+      "nvme_id_ns": {
+        "nsze": 268435456,
+        "ncap": 268435456,
+        "nuse": 268435456,
+        "nsfeat": 18,
+        "nlbaf": 0,
+        "flbas": 0,
+        "mc": 0,
+        "dpc": 0,
+        "dps": 0,
+        "nmic": 0,
+        "rescap": 0,
+        "fpi": 0,
+        "dlfeat": 0,
+        "nawun": 31,
+        "nawupf": 31,
+        "nacwu": 0,
+        "nabsn": 31,
+        "nabo": 0,
+        "nabspf": 31,
+        "noiob": 0,
+        "nvmcap": 137438953472,
+        "nsattr": 0,
+        "nvmsetid": 0,
+        "npwg": 7,
+        "npwa": 7,
+        "npdg": 7,
+        "npda": 7,
+        "nows": 7,
+        "mssrl": 0,
+        "mcl": 0,
+        "msrc": 0,
+        "nulbaf": 0,
+        "anagrpid": 0,
+        "endgid": 0,
+        "eui64": "0000000000000000",
+        "nguid": "00000000000000000000000000000000",
+        "lbafs": [
+          {
+            "ms": 0,
+            "ds": 9,
+            "rp": 0
+          }
+        ],
+        "vs": [
+          "xvda............",
+          "................",
+          "vol0fa07bde892d7",
+          "66e5"
+        ]
+      },
+      "before": {
+        "taken_at": "2026-12-04T01:34:03+00:00",
+        "smartctl": {
+          "smartctl": {
+            "version": [
+              7,
+              4
+            ],
+            "pre_release": false,
+            "svn_revision": "5530",
+            "platform_info": "aarch64-linux-6.18.64-flatcar",
+            "build_info": "(local build)",
+            "argv": [
+              "smartctl",
+              "-x",
+              "-j",
+              "/dev/nvme1n1"
+            ],
+            "exit_status": 0
+          },
+          "local_time": {
+            "time_t": 1796348043,
+            "asctime": "Fri Dec  4 01:34:03 2026 UTC"
+          },
+          "device": {
+            "name": "/dev/nvme1n1",
+            "info_name": "/dev/nvme1n1",
+            "type": "nvme",
+            "protocol": "NVMe"
+          },
+          "model_name": "Amazon Elastic Block Store",
+          "serial_number": "vol0fa07bde892d766e5",
+          "firmware_version": "2.0",
+          "nvme_pci_vendor": {
+            "id": 7439,
+            "subsystem_id": 7439
+          },
+          "nvme_ieee_oui_identifier": 10486492,
+          "nvme_controller_id": 0,
+          "nvme_version": {
+            "string": "1.4",
+            "value": 66560
+          },
+          "nvme_number_of_namespaces": 1,
+          "nvme_namespaces": [
+            {
+              "id": 1,
+              "size": {
+                "blocks": 268435456,
+                "bytes": 137438953472
+              },
+              "capacity": {
+                "blocks": 268435456,
+                "bytes": 137438953472
+              },
+              "utilization": {
+                "blocks": 268435456,
+                "bytes": 137438953472
+              },
+              "formatted_lba_size": 512
+            }
+          ],
+          "user_capacity": {
+            "blocks": 268435456,
+            "bytes": 137438953472
+          },
+          "logical_block_size": 512,
+          "smart_support": {
+            "available": true,
+            "enabled": true
+          },
+          "smart_status": {
+            "passed": true,
+            "nvme": {
+              "value": 0
+            }
+          },
+          "nvme_smart_health_information_log": {
+            "critical_warning": 0,
+            "available_spare": 0,
+            "available_spare_threshold": 0,
+            "percentage_used": 0,
+            "data_units_read": 0,
+            "data_units_written": 0,
+            "host_reads": 0,
+            "host_writes": 0,
+            "controller_busy_time": 0,
+            "power_cycles": 0,
+            "power_on_hours": 0,
+            "unsafe_shutdowns": 0,
+            "media_errors": 0,
+            "num_err_log_entries": 0,
+            "warning_temp_time": 0
+          },
+          "power_cycle_count": 0,
+          "power_on_time": {
+            "hours": 0
+          },
+          "nvme_error_information_log": {
+            "size": 64,
+            "read": 16,
+            "unread": 0
+          }
+        },
+        "nvme_smart_log": {
+          "critical_warning": 0,
+          "temperature": 0,
+          "avail_spare": 0,
+          "spare_thresh": 0,
+          "percent_used": 0,
+          "endurance_grp_critical_warning_summary": 0,
+          "data_units_read": 0,
+          "data_units_written": 0,
+          "host_read_commands": 0,
+          "host_write_commands": 0,
+          "controller_busy_time": 0,
+          "power_cycles": 0,
+          "power_on_hours": 0,
+          "unsafe_shutdowns": 0,
+          "media_errors": 0,
+          "num_err_log_entries": 0,
+          "warning_temp_time": 0,
+          "critical_comp_time": 0,
+          "thm_temp1_trans_count": 0,
+          "thm_temp2_trans_count": 0,
+          "thm_temp1_total_time": 0,
+          "thm_temp2_total_time": 0
+        }
+      },
+      "after": {
+        "taken_at": "2026-12-04T01:53:27+00:00",
+        "smartctl": {
+          "smartctl": {
+            "version": [
+              7,
+              4
+            ],
+            "pre_release": false,
+            "svn_revision": "5530",
+            "platform_info": "aarch64-linux-6.18.64-flatcar",
+            "build_info": "(local build)",
+            "argv": [
+              "smartctl",
+              "-x",
+              "-j",
+              "/dev/nvme1n1"
+            ],
+            "exit_status": 0
+          },
+          "local_time": {
+            "time_t": 1796349207,
+            "asctime": "Fri Dec  4 01:53:27 2026 UTC"
+          },
+          "device": {
+            "name": "/dev/nvme1n1",
+            "info_name": "/dev/nvme1n1",
+            "type": "nvme",
+            "protocol": "NVMe"
+          },
+          "model_name": "Amazon Elastic Block Store",
+          "serial_number": "vol0fa07bde892d766e5",
+          "firmware_version": "2.0",
+          "nvme_pci_vendor": {
+            "id": 7439,
+            "subsystem_id": 7439
+          },
+          "nvme_ieee_oui_identifier": 10486492,
+          "nvme_controller_id": 0,
+          "nvme_version": {
+            "string": "1.4",
+            "value": 66560
+          },
+          "nvme_number_of_namespaces": 1,
+          "nvme_namespaces": [
+            {
+              "id": 1,
+              "size": {
+                "blocks": 268435456,
+                "bytes": 137438953472
+              },
+              "capacity": {
+                "blocks": 268435456,
+                "bytes": 137438953472
+              },
+              "utilization": {
+                "blocks": 268435456,
+                "bytes": 137438953472
+              },
+              "formatted_lba_size": 512
+            }
+          ],
+          "user_capacity": {
+            "blocks": 268435456,
+            "bytes": 137438953472
+          },
+          "logical_block_size": 512,
+          "smart_support": {
+            "available": true,
+            "enabled": true
+          },
+          "smart_status": {
+            "passed": true,
+            "nvme": {
+              "value": 0
+            }
+          },
+          "nvme_smart_health_information_log": {
+            "critical_warning": 0,
+            "available_spare": 0,
+            "available_spare_threshold": 0,
+            "percentage_used": 0,
+            "data_units_read": 0,
+            "data_units_written": 0,
+            "host_reads": 0,
+            "host_writes": 0,
+            "controller_busy_time": 0,
+            "power_cycles": 0,
+            "power_on_hours": 0,
+            "unsafe_shutdowns": 0,
+            "media_errors": 0,
+            "num_err_log_entries": 0,
+            "warning_temp_time": 0
+          },
+          "power_cycle_count": 0,
+          "power_on_time": {
+            "hours": 0
+          },
+          "nvme_error_information_log": {
+            "size": 64,
+            "read": 16,
+            "unread": 0
+          }
+        },
+        "nvme_smart_log": {
+          "critical_warning": 0,
+          "temperature": 0,
+          "avail_spare": 0,
+          "spare_thresh": 0,
+          "percent_used": 0,
+          "endurance_grp_critical_warning_summary": 0,
+          "data_units_read": 0,
+          "data_units_written": 0,
+          "host_read_commands": 0,
+          "host_write_commands": 0,
+          "controller_busy_time": 0,
+          "power_cycles": 0,
+          "power_on_hours": 0,
+          "unsafe_shutdowns": 0,
+          "media_errors": 0,
+          "num_err_log_entries": 0,
+          "warning_temp_time": 0,
+          "critical_comp_time": 0,
+          "thm_temp1_trans_count": 0,
+          "thm_temp2_trans_count": 0,
+          "thm_temp1_total_time": 0,
+          "thm_temp2_total_time": 0
+        }
+      },
+      "delta": {
+        "data_units_read": 0,
+        "data_units_written": 0,
+        "host_read_commands": 0,
+        "host_write_commands": 0,
+        "controller_busy_time": 0,
+        "media_errors": 0,
+        "num_err_log_entries": 0,
+        "warning_temp_time": 0,
+        "critical_comp_time": 0,
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "percent_used_after": 0,
+        "avail_spare_after": 0,
+        "critical_warning_after": 0
+      }
+    },
+    "nvme0n1": {
+      "nvme_id_ctrl": {
+        "vid": 7439,
+        "ssvid": 7439,
+        "sn": "AWS837A16D67F291F55C",
+        "mn": "Amazon EC2 NVMe Instance Storage        ",
+        "fr": "0",
+        "rab": 0,
+        "ieee": 4240589,
+        "cmic": 0,
+        "mdts": 5,
+        "cntlid": 0,
+        "ver": 131072,
+        "rtd3r": 0,
+        "rtd3e": 0,
+        "oaes": 256,
+        "ctratt": 0,
+        "rrls": 0,
+        "cntrltype": 1,
+        "fguid": "00000000-0000-0000-0000-000000000000",
+        "crdt1": 0,
+        "crdt2": 0,
+        "crdt3": 0,
+        "nvmsr": 0,
+        "vwci": 0,
+        "mec": 0,
+        "oacs": 8,
+        "acl": 3,
+        "aerl": 4,
+        "frmw": 3,
+        "lpa": 0,
+        "elpe": 63,
+        "npss": 0,
+        "avscc": 0,
+        "apsta": 0,
+        "wctemp": 0,
+        "cctemp": 0,
+        "mtfa": 0,
+        "hmpre": 0,
+        "hmmin": 0,
+        "tnvmcap": 950000000000,
+        "unvmcap": 0,
+        "rpmbs": 0,
+        "edstt": 0,
+        "dsto": 0,
+        "fwug": 0,
+        "kas": 0,
+        "hctma": 0,
+        "mntmt": 0,
+        "mxtmt": 0,
+        "sanicap": 0,
+        "hmminds": 0,
+        "hmmaxd": 0,
+        "nsetidmax": 0,
+        "endgidmax": 0,
+        "anatt": 0,
+        "anacap": 0,
+        "anagrpmax": 0,
+        "nanagrpid": 0,
+        "pels": 0,
+        "domainid": 0,
+        "megcap": 0,
+        "sqes": 102,
+        "cqes": 68,
+        "maxcmd": 0,
+        "nn": 63,
+        "oncs": 4,
+        "fuses": 0,
+        "fna": 0,
+        "vwc": 0,
+        "awun": 0,
+        "awupf": 0,
+        "icsvscc": 0,
+        "nwpc": 0,
+        "acwu": 0,
+        "ocfs": 0,
+        "sgls": 0,
+        "mnan": 0,
+        "maxdna": 0,
+        "maxcna": 0,
+        "oaqd": 0,
+        "subnqn": "nqn.2008-08.com.amazon.aws:ec2-nvme-instance:AWS837A16D67F291F55C",
+        "ioccsz": 0,
+        "iorcsz": 0,
+        "icdoff": 0,
+        "fcatt": 0,
+        "msdbd": 0,
+        "ofcs": 0,
+        "psds": [
+          {
+            "max_power": 0,
+            "max_power_scale": 0,
+            "non-operational_state": 0,
+            "entry_lat": 0,
+            "exit_lat": 0,
+            "read_tput": 0,
+            "read_lat": 0,
+            "write_tput": 0,
+            "write_lat": 0,
+            "idle_power": 0,
+            "idle_scale": 0,
+            "active_power": 0,
+            "active_power_work": 0,
+            "active_scale": 0
+          }
+        ]
+      },
+      "nvme_id_ns": {
+        "nsze": 1855468750,
+        "ncap": 1855468750,
+        "nuse": 1855468750,
+        "nsfeat": 0,
+        "nlbaf": 0,
+        "flbas": 0,
+        "mc": 0,
+        "dpc": 0,
+        "dps": 0,
+        "nmic": 0,
+        "rescap": 0,
+        "fpi": 0,
+        "dlfeat": 0,
+        "nawun": 0,
+        "nawupf": 0,
+        "nacwu": 0,
+        "nabsn": 0,
+        "nabo": 0,
+        "nabspf": 0,
+        "noiob": 0,
+        "nvmcap": 950000000000,
+        "nsattr": 0,
+        "nvmsetid": 0,
+        "mssrl": 0,
+        "mcl": 0,
+        "msrc": 0,
+        "nulbaf": 0,
+        "anagrpid": 0,
+        "endgid": 0,
+        "eui64": "0000000000000000",
+        "nguid": "37a16d67f291f55c40b4cd0000000001",
+        "lbafs": [
+          {
+            "ms": 0,
+            "ds": 9,
+            "rp": 0
+          }
+        ],
+        "vs": []
+      },
+      "before": {
+        "taken_at": "2026-12-04T01:34:03+00:00",
+        "smartctl": {
+          "smartctl": {
+            "version": [
+              7,
+              4
+            ],
+            "pre_release": false,
+            "svn_revision": "5530",
+            "platform_info": "aarch64-linux-6.18.64-flatcar",
+            "build_info": "(local build)",
+            "argv": [
+              "smartctl",
+              "-x",
+              "-j",
+              "/dev/nvme0n1"
+            ],
+            "exit_status": 0
+          },
+          "local_time": {
+            "time_t": 1796348043,
+            "asctime": "Fri Dec  4 01:34:03 2026 UTC"
+          },
+          "device": {
+            "name": "/dev/nvme0n1",
+            "info_name": "/dev/nvme0n1",
+            "type": "nvme",
+            "protocol": "NVMe"
+          },
+          "model_name": "Amazon EC2 NVMe Instance Storage",
+          "serial_number": "AWS837A16D67F291F55C",
+          "firmware_version": "0",
+          "nvme_pci_vendor": {
+            "id": 7439,
+            "subsystem_id": 7439
+          },
+          "nvme_ieee_oui_identifier": 4240589,
+          "nvme_total_capacity": 950000000000,
+          "nvme_unallocated_capacity": 0,
+          "nvme_controller_id": 0,
+          "nvme_version": {
+            "string": "2.0",
+            "value": 131072
+          },
+          "nvme_number_of_namespaces": 63,
+          "nvme_namespaces": [
+            {
+              "id": 1,
+              "size": {
+                "blocks": 1855468750,
+                "bytes": 950000000000
+              },
+              "capacity": {
+                "blocks": 1855468750,
+                "bytes": 950000000000
+              },
+              "utilization": {
+                "blocks": 1855468750,
+                "bytes": 950000000000
+              },
+              "formatted_lba_size": 512
+            }
+          ],
+          "user_capacity": {
+            "blocks": 1855468750,
+            "bytes": 950000000000
+          },
+          "logical_block_size": 512,
+          "smart_support": {
+            "available": true,
+            "enabled": true
+          },
+          "smart_status": {
+            "passed": true,
+            "nvme": {
+              "value": 0
+            }
+          },
+          "nvme_smart_health_information_log": {
+            "critical_warning": 0,
+            "temperature": 0,
+            "available_spare": 100,
+            "available_spare_threshold": 0,
+            "percentage_used": 0,
+            "data_units_read": 4,
+            "data_units_written": 0,
+            "host_reads": 84,
+            "host_writes": 0,
+            "controller_busy_time": 0,
+            "power_cycles": 0,
+            "power_on_hours": 0,
+            "unsafe_shutdowns": 0,
+            "media_errors": 0,
+            "num_err_log_entries": 0
+          },
+          "temperature": {
+            "current": 0
+          },
+          "power_cycle_count": 0,
+          "power_on_time": {
+            "hours": 0
+          },
+          "nvme_error_information_log": {
+            "size": 64,
+            "read": 16,
+            "unread": 0
+          }
+        },
+        "nvme_smart_log": {
+          "critical_warning": 0,
+          "temperature": 273,
+          "avail_spare": 100,
+          "spare_thresh": 0,
+          "percent_used": 0,
+          "endurance_grp_critical_warning_summary": 0,
+          "data_units_read": 4,
+          "data_units_written": 0,
+          "host_read_commands": 84,
+          "host_write_commands": 0,
+          "controller_busy_time": 0,
+          "power_cycles": 0,
+          "power_on_hours": 0,
+          "unsafe_shutdowns": 0,
+          "media_errors": 0,
+          "num_err_log_entries": 0,
+          "warning_temp_time": 0,
+          "critical_comp_time": 0,
+          "thm_temp1_trans_count": 0,
+          "thm_temp2_trans_count": 0,
+          "thm_temp1_total_time": 0,
+          "thm_temp2_total_time": 0
+        }
+      },
+      "after": {
+        "taken_at": "2026-12-04T01:53:27+00:00",
+        "smartctl": {
+          "smartctl": {
+            "version": [
+              7,
+              4
+            ],
+            "pre_release": false,
+            "svn_revision": "5530",
+            "platform_info": "aarch64-linux-6.18.64-flatcar",
+            "build_info": "(local build)",
+            "argv": [
+              "smartctl",
+              "-x",
+              "-j",
+              "/dev/nvme0n1"
+            ],
+            "exit_status": 0
+          },
+          "local_time": {
+            "time_t": 1796349207,
+            "asctime": "Fri Dec  4 01:53:27 2026 UTC"
+          },
+          "device": {
+            "name": "/dev/nvme0n1",
+            "info_name": "/dev/nvme0n1",
+            "type": "nvme",
+            "protocol": "NVMe"
+          },
+          "model_name": "Amazon EC2 NVMe Instance Storage",
+          "serial_number": "AWS837A16D67F291F55C",
+          "firmware_version": "0",
+          "nvme_pci_vendor": {
+            "id": 7439,
+            "subsystem_id": 7439
+          },
+          "nvme_ieee_oui_identifier": 4240589,
+          "nvme_total_capacity": 950000000000,
+          "nvme_unallocated_capacity": 0,
+          "nvme_controller_id": 0,
+          "nvme_version": {
+            "string": "2.0",
+            "value": 131072
+          },
+          "nvme_number_of_namespaces": 63,
+          "nvme_namespaces": [
+            {
+              "id": 1,
+              "size": {
+                "blocks": 1855468750,
+                "bytes": 950000000000
+              },
+              "capacity": {
+                "blocks": 1855468750,
+                "bytes": 950000000000
+              },
+              "utilization": {
+                "blocks": 1855468750,
+                "bytes": 950000000000
+              },
+              "formatted_lba_size": 512
+            }
+          ],
+          "user_capacity": {
+            "blocks": 1855468750,
+            "bytes": 950000000000
+          },
+          "logical_block_size": 512,
+          "smart_support": {
+            "available": true,
+            "enabled": true
+          },
+          "smart_status": {
+            "passed": true,
+            "nvme": {
+              "value": 0
+            }
+          },
+          "nvme_smart_health_information_log": {
+            "critical_warning": 0,
+            "temperature": 0,
+            "available_spare": 100,
+            "available_spare_threshold": 0,
+            "percentage_used": 0,
+            "data_units_read": 923347,
+            "data_units_written": 1657064,
+            "host_reads": 27947981,
+            "host_writes": 48848949,
+            "controller_busy_time": 0,
+            "power_cycles": 0,
+            "power_on_hours": 0,
+            "unsafe_shutdowns": 0,
+            "media_errors": 0,
+            "num_err_log_entries": 0
+          },
+          "temperature": {
+            "current": 0
+          },
+          "power_cycle_count": 0,
+          "power_on_time": {
+            "hours": 0
+          },
+          "nvme_error_information_log": {
+            "size": 64,
+            "read": 16,
+            "unread": 0
+          }
+        },
+        "nvme_smart_log": {
+          "critical_warning": 0,
+          "temperature": 273,
+          "avail_spare": 100,
+          "spare_thresh": 0,
+          "percent_used": 0,
+          "endurance_grp_critical_warning_summary": 0,
+          "data_units_read": 923347,
+          "data_units_written": 1657064,
+          "host_read_commands": 27947981,
+          "host_write_commands": 48848949,
+          "controller_busy_time": 0,
+          "power_cycles": 0,
+          "power_on_hours": 0,
+          "unsafe_shutdowns": 0,
+          "media_errors": 0,
+          "num_err_log_entries": 0,
+          "warning_temp_time": 0,
+          "critical_comp_time": 0,
+          "thm_temp1_trans_count": 0,
+          "thm_temp2_trans_count": 0,
+          "thm_temp1_total_time": 0,
+          "thm_temp2_total_time": 0
+        }
+      },
+      "delta": {
+        "data_units_read": 923343,
+        "data_units_written": 1657064,
+        "host_read_commands": 27947897,
+        "host_write_commands": 48848949,
+        "controller_busy_time": 0,
+        "media_errors": 0,
+        "num_err_log_entries": 0,
+        "warning_temp_time": 0,
+        "critical_comp_time": 0,
+        "bytes_read": 472751616000,
+        "bytes_written": 848416768000,
+        "percent_used_after": 0,
+        "avail_spare_after": 100,
+        "critical_warning_after": 0
+      }
+    }
+  },
+  "skipped": [
+    {
+      "group": "g1",
+      "scope": "single",
+      "test": "write tests",
+      "reason": "read_only: has holders: dm-0"
+    }
+  ],
+  "finished_at": "2026-12-04T01:53:27+00:00"
+}
