@@ -1,0 +1,108 @@
+2026-12-15 13:49:18,482 - INFO - arch=amd64
+2026-12-15 13:49:18,482 - INFO - cpu_model=Intel(R) Xeon(R) CPU E5-2670 v2 @ 2.50GHz
+2026-12-15 13:49:18,483 - INFO - cpu_bf16=False
+2026-12-15 13:49:18,483 - INFO - ram_total_gb=128.76 ram_available_gb=126.66
+2026-12-15 13:49:18,483 - INFO - mode=cpu arch=amd64 vllm=0.27.1 guidellm=0.7.3
+2026-12-15 13:49:18,488 - INFO - memory check llama-8b: weights=15.0 GB aggregate_available=107.7 GB runnable=True source=huggingface:file-metadata+config native_dtype=bfloat16 serve_dtype=float32
+2026-12-15 13:49:18,488 - INFO - benchmark budget overall=7200s reserve=840s runs=2 per_run=240s
+2026-12-15 13:49:18,491 - INFO - memory check llama-8b: weights=15.0 GB aggregate_available=107.7 GB runnable=True source=huggingface:file-metadata+config native_dtype=bfloat16 serve_dtype=float32
+2026-12-15 13:49:18,494 - INFO - memory check llama-8b: weights=15.0 GB aggregate_available=107.7 GB runnable=True source=huggingface:file-metadata+config native_dtype=bfloat16 serve_dtype=float32
+2026-12-15 13:49:22,063 - INFO - autoconfig vcpus=16 numa=1 cpu_tp=1 cpu_dp=1 budget_per_run=240s sweep=3 max_conc=36 max_req=time-only workers=4 rampup=8.0s max_sec/strategy=80 max_model_len=2048 max_num_seqs=16 per_workload_server=True
+2026-12-15 13:49:22,064 - INFO - Starting server: vllm serve meta-llama/Llama-3.1-8B-Instruct --port 8000 --max-model-len 2048 --dtype float32 --gpu-memory-utilization 0.50 --max-num-seqs 16 --max-num-batched-tokens 2048
+2026-12-15 13:49:22,064 - INFO - cpu parallel: numa=1 tp=1 dp=1 ranks/node=1 mem_util=0.50 omp_bind=0-6
+2026-12-15 13:55:42,149 - INFO - GuideLLM: guidellm run --backend kind=openai_http,target=http://127.0.0.1:8000,model=meta-llama/Llama-3.1-8B-Instruct,request_format=/v1/completions --data kind=synthetic_text,prompt_tokens=256,output_tokens=128 --profile kind=sweep,sweep_size=3,max_concurrency=36,rampup_duration=8.0,warmup=10 --seed kind=static,value=42 --constraint kind=max_duration,seconds=80 --output kind=json,path=/tmp/guidellm-2eosizq2/benchmarks.json --metrics kind=generative,sample_size=10 --disable-console
+2026-12-15 13:59:52,449 - WARNING - GuideLLM failed profile=sweep workload=chat: l_corrupt_output=True to force cleanup anyway.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Traceback (most recent call last):
+  File "/opt/venv/bin/guidellm", line 6, in <module>
+    sys.exit(cli())
+             ^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1490, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/utils/click_pydantic.py", line 387, in wrapper
+    return func(**kw)
+           ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/cli/run.py", line 149, in run
+    asyncio.run(
+  File "/opt/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/entrypoints.py", line 527, in benchmark_generative_text
+    async for benchmark in benchmarker.run(
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/benchmarker.py", line 173, in run
+    strategy, constraints = strategies_generator.send(benchmark)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/profiles/profile.py", line 162, in strategies_generator
+    strategy := self.next_strategy(prev_strategy, prev_benchmark)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/profiles/sweep.py", line 123, in next_strategy
+    raise RuntimeError(
+RuntimeError: Invalid rates in sweep; aborting. Were there any successful requests?
+
+2026-12-15 13:59:52,815 - INFO - autoconfig vcpus=16 numa=1 cpu_tp=1 cpu_dp=1 budget_per_run=240s sweep=3 max_conc=36 max_req=time-only workers=4 rampup=8.0s max_sec/strategy=80 max_model_len=4096 max_num_seqs=16 per_workload_server=True
+2026-12-15 13:59:52,815 - INFO - Starting server: vllm serve meta-llama/Llama-3.1-8B-Instruct --port 8000 --max-model-len 4096 --dtype float32 --gpu-memory-utilization 0.50 --max-num-seqs 16 --max-num-batched-tokens 2048
+2026-12-15 13:59:52,815 - INFO - cpu parallel: numa=1 tp=1 dp=1 ranks/node=1 mem_util=0.50 omp_bind=0-6
+2026-12-15 14:03:28,865 - INFO - GuideLLM: guidellm run --backend kind=openai_http,target=http://127.0.0.1:8000,model=meta-llama/Llama-3.1-8B-Instruct,request_format=/v1/completions --data kind=synthetic_text,prompt_tokens=1024,output_tokens=256 --profile kind=sweep,sweep_size=3,max_concurrency=36,rampup_duration=8.0,warmup=10 --seed kind=static,value=42 --constraint kind=max_duration,seconds=80 --output kind=json,path=/tmp/guidellm-qde4oseb/benchmarks.json --metrics kind=generative,sample_size=10 --disable-console
+2026-12-15 14:09:19,152 - WARNING - GuideLLM failed profile=sweep workload=rag: l_corrupt_output=True to force cleanup anyway.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Traceback (most recent call last):
+  File "/opt/venv/bin/guidellm", line 6, in <module>
+    sys.exit(cli())
+             ^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1490, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/utils/click_pydantic.py", line 387, in wrapper
+    return func(**kw)
+           ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/cli/run.py", line 149, in run
+    asyncio.run(
+  File "/opt/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/entrypoints.py", line 527, in benchmark_generative_text
+    async for benchmark in benchmarker.run(
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/benchmarker.py", line 173, in run
+    strategy, constraints = strategies_generator.send(benchmark)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/profiles/profile.py", line 162, in strategies_generator
+    strategy := self.next_strategy(prev_strategy, prev_benchmark)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/guidellm/benchmark/profiles/sweep.py", line 123, in next_strategy
+    raise RuntimeError(
+RuntimeError: Invalid rates in sweep; aborting. Were there any successful requests?
+
+2026-12-15 14:09:19,466 - ERROR - Attempted 1 model(s) but emitted no measurements; see server stderr above
